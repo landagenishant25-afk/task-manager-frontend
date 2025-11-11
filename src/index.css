@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Glassmorphism Reusable Card */
+.glass-card {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+}
+/* Sidebar Glass Effect */
+.glass-sidebar {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* GLOBAL THEMING */
+:root {
+  --bg-gradient-start: #8b5cf6;
+  --bg-gradient-end: #3b82f6;
+  --text-primary: white;
+  --card-bg: rgba(255, 255, 255, 0.15);
+}
+
+.dark {
+  --bg-gradient-start: #1a1a1a;
+  --bg-gradient-end: #3a3a3a;
+  --text-primary: #e5e5e5;
+  --card-bg: rgba(30, 30, 30, 0.6);
+}
+
+/* Use theme variables */
+body {
+  color: var(--text-primary);
+  background: linear-gradient(to bottom right, var(--bg-gradient-start), var(--bg-gradient-end));
+  transition: 0.4s ease;
+}
+
+/* Reusable Card */
+.glass-card {
+  backdrop-filter: blur(20px);
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+}
+
+/* SIDEBAR */
+.sidebar-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: transparent;
+  transition: 0.25s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.20);
+  transform: translateX(6px);
+}
+
+.sidebar-link.active {
+  background: rgba(255,255,255,0.35);
+  box-shadow: 0 0 12px rgba(255,255,255,0.25);
+  font-weight: 600;
+}
+
+/* Toggle Switch */
+.toggle-checkbox {
+  width: 40px;
+  height: 20px;
+  appearance: none;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-checkbox:checked {
+  background-color: #4ade80;
+}
+
+.toggle-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle-checkbox:checked::after {
+  transform: translateX(20px);
+}
